@@ -2108,7 +2108,7 @@
         if (invulnTime > 0) invulnTime = Math.max(0, invulnTime - dt);
         if (postInvulnTimer > 0) postInvulnTimer = Math.max(0, postInvulnTimer - dt);
         if (shakeTime > 0) shakeTime = Math.max(0, shakeTime - dt);
-        if (comboTimer > 0) { comboTimer -= dt; if (comboTimer <= 0) combo = 0; }
+        if (comboTimer > 0 && feverTimer <= 0 && boosterTimer <= 0) { comboTimer -= dt; if (comboTimer <= 0) combo = 0; }
 
         const isFever = feverTimer > 0;
         const isBoost = !isFever && boosterTimer > 0;
@@ -2163,10 +2163,11 @@
         if (newStageIdx > stageIndex) {
           stageIndex = newStageIdx;
           player.fuel = Math.min(100, player.fuel + 14);
-          score += Math.floor(1000 * car.scoreMult);
+          const cpPts = Math.floor(1000 * stageIndex * car.scoreMult);
+          score += cpPts;
           SFX.stage();
           showStageBanner(stageIndex, true);
-          addPopup('CHECKPOINT! +14% 연료', new THREE.Vector3(player.x, 2.8, 0), '#4ade80', 28);
+          addPopup(`CHECKPOINT! +${cpPts} · +14% 연료`, new THREE.Vector3(player.x, 2.8, 0), '#4ade80', 28);
         }
 
         // Player movement & jump
@@ -2385,7 +2386,7 @@
           if (Math.abs(p.z) < 2.8 && Math.abs(p.x - player.x) < 2.2) {
             const popPos = new THREE.Vector3(p.x, 2.0, p.z);
             if (p.type === 'coin') {
-              const pts = Math.floor(200 * car.scoreMult);
+              const pts = Math.floor(300 * car.scoreMult);
               coins++; score += pts; SFX.coin();
               addPopup(`🪙 +${pts}`, popPos, '#fde047', 22);
             } else if (p.type === 'fuel') {
