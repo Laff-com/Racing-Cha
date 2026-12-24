@@ -383,7 +383,7 @@
         <div id="hudScore" class="hud-score-val">0</div>
         <div class="flex items-center gap-1.5 flex-wrap justify-center">
           <span id="hudNoHitPill" class="px-2.5 py-0.5 rounded-full bg-slate-900/85 border border-sky-400/80 text-[11px] sm:text-xs font-black text-sky-300 shadow">
-            NO-HIT <span id="hudNoHit">0</span>/77
+            NO-HIT <span id="hudNoHit">0</span>/<span id="hudGoal">77</span>
           </span>
           <span id="hudStatePill" class="hidden px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-black shadow border"></span>
         </div>
@@ -473,7 +473,7 @@
           🏆 BEST <span id="lobbyBestScore" class="text-orange-600">0</span>
         </span>
         <span class="px-2.5 py-1 rounded-full bg-white/95 text-slate-900 border-2 border-slate-900 text-[11px] sm:text-xs font-black shadow">
-          ⚡ NO-HIT <span id="lobbyBestStreak" class="text-sky-700">0</span>/77
+          ⚡ NO-HIT <span id="lobbyBestStreak" class="text-sky-700">0</span>/111
         </span>
         <span class="px-2.5 py-1 rounded-full bg-slate-900/95 text-emerald-300 border-2 border-white text-[11px] font-black shadow">
           v2.4
@@ -554,8 +554,8 @@
     <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-3">
       <div class="bg-gradient-to-r from-indigo-950 via-slate-900 to-amber-950/85 border-2 border-amber-400/70 rounded-2xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-lg">
         <div>
-          <div class="text-xs font-black text-amber-300 tracking-wide">👑 부가티 시론 극악 히든 미션</div>
-          <div class="text-sm font-bold text-white">순수 추월 무충돌 연속 77회 달성! (부스터·피버 중 회피 제외)</div>
+          <div class="text-xs font-black text-amber-300 tracking-wide">👑 연속 추월 해금 미션</div>
+          <div class="text-sm font-bold text-white">BMW 340i 77회 · 포르쉐 911 111회 (부스터·피버 중 회피 제외)</div>
         </div>
         <div class="flex items-center gap-3 min-w-[190px]">
           <div class="flex-1 h-3 bg-slate-800 rounded-full overflow-hidden border border-slate-600">
@@ -741,88 +741,16 @@
       // =========================================================================
       // 1. DATA: 8 VEHICLES (v2.4 Exact Specs), 5 STAGES, 5 NPCs (Total Weight 90)
       // =========================================================================
+      const CAR_BASE = { fuelDrainMult: 1, boosterDurMult: 1, autoBoostEvades: 0, autoBoostDur: 0, feverDurBonus: 0, feverScoreMult: 1, startShields: 0, scoreMult: 1, shockRadius: 3.0, regen: 0, evadeMult: 1, coinMult: 1, evadeBoost: 0, feverGain: 6.7 };
       const VEHICLES = [
-        {
-          id: 'morning', name: '기아 모닝', img: './morning.png',
-          maxKmh: 385, unlockType: 'none', unlockValue: 0, unlockText: '기본 지급',
-          skill: '없음 (기본 밸런스)', color: 0xe6e2d3, shape: 'compact',
-          stats: { speed: 2, handling: 3, fuel: 3 },
-          laneSpeed: 11.6, fuelDrainMult: 1.00, boosterDurMult: 1.00,
-          autoBoostEvades: 0, autoBoostDur: 0,
-          feverDurBonus: 0, feverScoreMult: 1.00,
-          startShields: 0, scoreMult: 1.00, shockRadius: 2.8
-        },
-        {
-          id: 'cruze', name: '쉐보레 올뉴크루즈', img: './cruze.png',
-          maxKmh: 400, unlockType: 'score', unlockValue: 5000, unlockText: '최고 점수 5,000점',
-          skill: '부스터 지속 +20% (아이템 3.0s / 자동 2.4s)', color: 0xf1f5f9, shape: 'sedan',
-          stats: { speed: 3, handling: 3, fuel: 3 },
-          laneSpeed: 12.1, fuelDrainMult: 1.00, boosterDurMult: 1.20,
-          autoBoostEvades: 0, autoBoostDur: 0,
-          feverDurBonus: 0, feverScoreMult: 1.00,
-          startShields: 0, scoreMult: 1.00, shockRadius: 2.9
-        },
-        {
-          id: 'kona', name: '현대 코나', img: './kona.png',
-          maxKmh: 415, unlockType: 'distance', unlockValue: 1000, unlockText: '최고 거리 1,000m',
-          skill: '연료 소비 -15%', color: 0x8ea89b, shape: 'suv',
-          stats: { speed: 3, handling: 4, fuel: 4 },
-          laneSpeed: 12.3, fuelDrainMult: 0.85, boosterDurMult: 1.00,
-          autoBoostEvades: 0, autoBoostDur: 0,
-          feverDurBonus: 0, feverScoreMult: 1.00,
-          startShields: 0, scoreMult: 1.00, shockRadius: 3.0
-        },
-        {
-          id: 'm340i', name: 'BMW M340i', img: './m340i.png',
-          maxKmh: 432, unlockType: 'streak', unlockValue: 15, unlockText: '순수 무충돌 연속 15회 추월',
-          skill: '차선 변경 속도 +25%', color: 0x111827, shape: 'bmw',
-          stats: { speed: 4, handling: 5, fuel: 3 },
-          laneSpeed: 14.5, fuelDrainMult: 1.00, boosterDurMult: 1.00,
-          autoBoostEvades: 0, autoBoostDur: 0,
-          feverDurBonus: 0, feverScoreMult: 1.00,
-          startShields: 0, scoreMult: 1.00, shockRadius: 3.2
-        },
-        {
-          id: 'gt43', name: '벤츠 AMG GT43', img: './gt43.png',
-          maxKmh: 448, unlockType: 'distance', unlockValue: 3000, unlockText: '최고 거리 3,000m',
-          skill: '순수 15회 회피마다 자동 부스터 (2.0초)', color: 0xf8fafc, shape: 'gt',
-          stats: { speed: 4, handling: 4, fuel: 3 },
-          laneSpeed: 12.8, fuelDrainMult: 1.00, boosterDurMult: 1.00,
-          autoBoostEvades: 15, autoBoostDur: 2.0,
-          feverDurBonus: 0, feverScoreMult: 1.00,
-          startShields: 0, scoreMult: 1.00, shockRadius: 3.5
-        },
-        {
-          id: 'porsche911', name: '포르쉐 911', img: './911.png',
-          maxKmh: 465, unlockType: 'score', unlockValue: 80000, unlockText: '최고 점수 80,000점',
-          skill: '피버 지속 +1.0초 (5.5초) & 피버 점수 +50%', color: 0xb7cfc5, shape: 'porsche',
-          stats: { speed: 5, handling: 5, fuel: 2 },
-          laneSpeed: 13.5, fuelDrainMult: 1.00, boosterDurMult: 1.00,
-          autoBoostEvades: 0, autoBoostDur: 0,
-          feverDurBonus: 1.0, feverScoreMult: 1.50,
-          startShields: 0, scoreMult: 1.00, shockRadius: 3.8
-        },
-        {
-          id: 'huracan', name: '람보르기니 우라칸', img: './huracan.png',
-          maxKmh: 482, unlockType: 'distance', unlockValue: 5000, unlockText: '최고 거리 5,000m',
-          skill: '시작 시 보호막 1회 지급 (충돌 1회 방어)', color: 0xeab308, shape: 'lambo',
-          stats: { speed: 5, handling: 4, fuel: 2 },
-          laneSpeed: 14.0, fuelDrainMult: 1.00, boosterDurMult: 1.00,
-          autoBoostEvades: 0, autoBoostDur: 0,
-          feverDurBonus: 0, feverScoreMult: 1.00,
-          startShields: 1, scoreMult: 1.00, shockRadius: 5.2
-        },
-        {
-          id: 'bugatti', name: '부가티 시론', img: './bugatti.png',
-          maxKmh: 499, unlockType: 'streak', unlockValue: 77, unlockText: '순수 무충돌 연속 77회 추월',
-          skill: '모든 점수 +25%', color: 0x090d16, shape: 'bugatti',
-          stats: { speed: 5, handling: 5, fuel: 3 },
-          laneSpeed: 14.5, fuelDrainMult: 1.00, boosterDurMult: 1.00,
-          autoBoostEvades: 0, autoBoostDur: 0,
-          feverDurBonus: 0, feverScoreMult: 1.00,
-          startShields: 0, scoreMult: 1.25, shockRadius: 6.0
-        }
+        { ...CAR_BASE, id: 'kona', grade: '노말', name: '현대 코나', img: './kona.png', maxKmh: 385, unlockType: 'none', unlockValue: 0, unlockText: '기본 지급', skill: '시작 시 보호막 1회', color: 0x8ea89b, shape: 'suv', stats: { speed: 1, handling: 1, fuel: 3 }, laneSpeed: 11.6, startShields: 1 },
+        { ...CAR_BASE, id: 'model3', grade: '레어', name: '테슬라 모델3', img: './model3.png', maxKmh: 410, unlockType: 'distance', unlockValue: 9000, unlockText: '스테이지 10 진입', skill: '회생제동: NPC 근접 시 연료 충전', color: 0xdc2626, shape: 'sedan', stats: { speed: 2, handling: 2, fuel: 4 }, laneSpeed: 12.76, regen: 8 },
+        { ...CAR_BASE, id: 'm340i', grade: '에픽', name: 'BMW 340i', img: './m340i.png', maxKmh: 435, unlockType: 'streak', unlockValue: 77, unlockText: '순수 무충돌 연속 77회 추월', skill: '회피 점수 +50%', color: 0x111827, shape: 'bmw', stats: { speed: 3, handling: 3, fuel: 3 }, laneSpeed: 13.92, evadeMult: 1.5 },
+        { ...CAR_BASE, id: 'gt43', grade: '에픽', name: '벤츠 AMG GT43', img: './gt43.png', maxKmh: 435, unlockType: 'score', unlockValue: 300000, unlockText: '최고 점수 300,000점', skill: '코인 점수 2배', color: 0xf8fafc, shape: 'gt', stats: { speed: 3, handling: 3, fuel: 3 }, laneSpeed: 13.92, coinMult: 2 },
+        { ...CAR_BASE, id: 'porsche911', grade: '유니크', name: '포르쉐 911', img: './911.png', maxKmh: 460, unlockType: 'streak', unlockValue: 111, unlockText: '순수 무충돌 연속 111회 추월', skill: '15회 회피마다 부스터 2초', color: 0xb7cfc5, shape: 'porsche', stats: { speed: 4, handling: 4, fuel: 3 }, laneSpeed: 15.08, autoBoostEvades: 15, autoBoostDur: 2.0 },
+        { ...CAR_BASE, id: 'huracan', grade: '레전더리', name: '람보르기니 우라칸', img: './huracan.png', maxKmh: 499, unlockType: 'score', unlockValue: 770000, unlockText: '최고 점수 770,000점', skill: '피버 5.5초 · 점수 +50% · 충전 +25%', color: 0xeab308, shape: 'lambo', stats: { speed: 5, handling: 5, fuel: 3 }, laneSpeed: 17.4, feverDurBonus: 1.0, feverScoreMult: 1.50, feverGain: 8.375 }
       ];
+      const streakGoal = () => saveData.bestNoHitStreak >= 77 ? 111 : 77;
 
       const STAGES = [
         { name: '광교 갤러리아', img: './bg_galleria.png', sky: 0x38bdf8, fog: 0xbae6fd, ground: 0x7cc95c, light: 1.25, key: 'galleria' },
@@ -834,11 +762,11 @@
 
       // Exact v2.4 NPC rules & weights (total = 90)
       const NPC_TYPES = [
-        { id: 'sedan', img: './npc_sedan.png', canJump: true,  boosterSmash: true,  feverSmash: true, badgeText: '',              w: 2.05, h: 0.85, l: 4.1, maxW: 2.45, maxH: 2.25, shadowW: 2.35, shadowL: 3.9, color: 0x94a3b8, speedBase: 85, weight: 30 },
-        { id: 'taxi',  img: './npc_taxi.png',  canJump: true,  boosterSmash: true,  feverSmash: true, badgeText: '',              w: 2.05, h: 0.85, l: 4.1, maxW: 2.45, maxH: 2.25, shadowW: 2.35, shadowL: 3.9, color: 0xf97316, speedBase: 92, weight: 25 },
-        { id: 'suv',   img: './npc_suv.png',   canJump: true,  boosterSmash: true,  feverSmash: true, badgeText: '',              w: 2.18, h: 1.15, l: 4.3, maxW: 2.65, maxH: 2.6,  shadowW: 2.55, shadowL: 4.1, color: 0x1e3a8a, speedBase: 80, weight: 22 },
-        { id: 'truck', img: './npc_truck.png', canJump: false, boosterSmash: true,  feverSmash: true, badgeText: 'JUMP ✕',        w: 2.4,  h: 2.3,  l: 5.5, maxW: 2.85, maxH: 3.45, shadowW: 2.75, shadowL: 5.1, color: 0x15803d, speedBase: 64, weight: 9  },
-        { id: 'bus',   img: './npc_bus.png',   canJump: false, boosterSmash: false, feverSmash: true, badgeText: 'JUMP·BOOST ✕',  w: 2.6,  h: 3.1,  l: 7.4, maxW: 3.05, maxH: 3.95, shadowW: 2.95, shadowL: 6.5, color: 0x1d4ed8, speedBase: 58, weight: 4  }
+        { id: 'sedan', img: './npc_sedan.png', canJump: true,  boosterSmash: true,  feverSmash: true, badgeText: '',              w: 2.05, h: 0.85, l: 4.1, maxW: 2.4, minH: 1.75, maxH: 2.1, shadowW: 2.35, shadowL: 3.9, color: 0x94a3b8, speedBase: 85, weight: 30 },
+        { id: 'taxi',  img: './npc_taxi.png',  canJump: true,  boosterSmash: true,  feverSmash: true, badgeText: '',              w: 2.05, h: 0.85, l: 4.1, maxW: 2.4, minH: 1.75, maxH: 2.1, shadowW: 2.35, shadowL: 3.9, color: 0xf97316, speedBase: 92, weight: 25 },
+        { id: 'suv',   img: './npc_suv.png',   canJump: true,  boosterSmash: true,  feverSmash: true, badgeText: '',              w: 2.18, h: 1.15, l: 4.3, maxW: 2.5, minH: 2.1, maxH: 2.5,  shadowW: 2.55, shadowL: 4.1, color: 0x1e3a8a, speedBase: 80, weight: 22 },
+        { id: 'truck', img: './npc_truck.png', canJump: false, boosterSmash: true,  feverSmash: true, badgeText: 'JUMP ✕',        w: 2.4,  h: 2.3,  l: 5.5, maxW: 2.9, minH: 3.3, maxH: 3.6, shadowW: 2.75, shadowL: 5.1, color: 0x15803d, speedBase: 64, weight: 9  },
+        { id: 'bus',   img: './npc_bus.png',   canJump: false, boosterSmash: false, feverSmash: true, badgeText: 'JUMP·BOOST ✕',  w: 2.6,  h: 3.1,  l: 7.4, maxW: 3.05, minH: 3.9, maxH: 4.2, shadowW: 2.95, shadowL: 6.5, color: 0x1d4ed8, speedBase: 58, weight: 4  }
       ];
 
       // =========================================================================
@@ -847,12 +775,13 @@
       const STORAGE_KEY = 'racing_cha_suwon_v2_4';
       const LEGACY_KEYS = ['racing_cha_suwon_v2_3', 'racing_cha_suwon_v2_2', 'racing_cha_suwon_v2_1', 'racing_cha_suwon_v1', 'chachacha_suwon_v1', 'suwon_chachacha_3d_final_v1'];
       let saveData = {
+        lineup: 2,
         highScore: 0,
         bestDistance: 0,
         bestNoHitStreak: 0,
         totalCoins: 0,
-        selectedCarId: 'morning',
-        unlockedCars: ['morning'],
+        selectedCarId: 'kona',
+        unlockedCars: ['kona'],
         rankings: [],
         bgmEnabled: true,
         sfxEnabled: true
@@ -874,15 +803,15 @@
             if (typeof p.bestNoHitStreak === 'number') saveData.bestNoHitStreak = p.bestNoHitStreak;
             if (typeof p.totalCoins === 'number') saveData.totalCoins = p.totalCoins;
             if (typeof p.selectedCarId === 'string') saveData.selectedCarId = p.selectedCarId;
-            if (Array.isArray(p.unlockedCars)) saveData.unlockedCars = p.unlockedCars;
+            if (p.lineup === 2 && Array.isArray(p.unlockedCars)) saveData.unlockedCars = p.unlockedCars;
             if (Array.isArray(p.rankings)) saveData.rankings = p.rankings;
             if (typeof p.bgmEnabled === 'boolean') saveData.bgmEnabled = p.bgmEnabled;
             if (typeof p.sfxEnabled === 'boolean') saveData.sfxEnabled = p.sfxEnabled;
           }
         } catch (e) {}
-        if (!saveData.unlockedCars.includes('morning')) saveData.unlockedCars.push('morning');
+        if (!saveData.unlockedCars.includes('kona')) saveData.unlockedCars.push('kona');
         if (!VEHICLES.some(v => v.id === saveData.selectedCarId) || !saveData.unlockedCars.includes(saveData.selectedCarId)) {
-          saveData.selectedCarId = 'morning';
+          saveData.selectedCarId = 'kona';
         }
       }
 
@@ -1689,11 +1618,18 @@
         return g;
       }
 
-      function fitSpriteSize(aspect, maxW, maxH) {
-        let w = maxW;
-        let h = w / Math.max(0.35, aspect);
-        if (h > maxH) { h = maxH; w = h * aspect; }
-        return { w, h };
+      // 너비는 고정, 높이는 범위 안으로 보정해 크기를 통일
+      function fitSpriteSize(aspect, w, minH, maxH) {
+        return { w, h: Math.min(maxH, Math.max(minH, w / Math.max(0.35, aspect))) };
+      }
+
+      // 차선 각도: 바깥 차선일수록 차 윗부분을 도로 중앙 쪽으로 기울임
+      function applyLaneAngle(mesh, x) {
+        if (!mesh || !mesh.geometry || mesh.geometry.type !== 'PlaneGeometry') return;
+        const pos = mesh.geometry.attributes.position, w = mesh.geometry.parameters.width;
+        const dx = -(x / (LANE_WIDTH * 2)) * w * 0.14;
+        pos.setX(0, -w / 2 + dx); pos.setX(1, w / 2 + dx);
+        pos.needsUpdate = true;
       }
 
       function rebuildPlayerVisual() {
@@ -1701,7 +1637,7 @@
         const car = getEquippedCar();
         const sp = loadedCarSprite[car.id];
         if (sp && sp.tex) {
-          const { w, h } = fitSpriteSize(sp.aspect, 2.65, 2.35);
+          const { w, h } = fitSpriteSize(sp.aspect, 2.45, 1.75, 2.15);
           const plane = new THREE.Mesh(
             new THREE.PlaneGeometry(w, h),
             new THREE.MeshBasicMaterial({ map: sp.tex, transparent: true, alphaTest: 0.1, side: THREE.DoubleSide })
@@ -1748,7 +1684,7 @@
         let visualTop = npcType.h + 0.45;
 
         if (sp && sp.tex) {
-          const { w, h } = fitSpriteSize(sp.aspect, npcType.maxW, npcType.maxH);
+          const { w, h } = fitSpriteSize(sp.aspect, npcType.maxW, npcType.minH, npcType.maxH);
           const p = new THREE.Mesh(
             new THREE.PlaneGeometry(w, h),
             new THREE.MeshBasicMaterial({ map: sp.tex, transparent: true, alphaTest: 0.1, side: THREE.DoubleSide })
@@ -1757,6 +1693,7 @@
           p.position.y = -0.04;
           p.rotation.x = -0.16;
           g.add(p);
+          g.userData.sprite = p;
           visualTop = h + 0.04;
         } else {
           const body = new THREE.Mesh(
@@ -1992,6 +1929,8 @@
         addPopup(`${label} (${dur.toFixed(1)}s)`, new THREE.Vector3(player.x, 3.0, -1), '#00e5ff', 28);
       }
 
+      let regenPopAt = 0;
+
       function activateFever() {
         const car = player.car;
         feverMax = 4.5 + (car.feverDurBonus || 0);
@@ -2104,7 +2043,7 @@
 
         const wasAnyBoost = (feverTimer > 0 || boosterTimer > 0);
         if (feverTimer > 0) feverTimer = Math.max(0, feverTimer - dt);
-        if (boosterTimer > 0) boosterTimer = Math.max(0, boosterTimer - dt);
+        if (boosterTimer > 0 && !(feverTimer > 0 && player.car.autoBoostEvades)) boosterTimer = Math.max(0, boosterTimer - dt);
         if (invulnTime > 0) invulnTime = Math.max(0, invulnTime - dt);
         if (postInvulnTimer > 0) postInvulnTimer = Math.max(0, postInvulnTimer - dt);
         if (shakeTime > 0) shakeTime = Math.max(0, shakeTime - dt);
@@ -2184,6 +2123,7 @@
         }
 
         playerCarGroup.position.set(player.x, player.y, 0);
+        applyLaneAngle(playerVisual, player.x);
         playerCarGroup.rotation.z = player.tilt;
         const blink = (invulnTime > 0 || postInvulnTimer > 0) && Math.floor(performance.now() / 55) % 2 === 0;
         playerCarGroup.visible = !blink;
@@ -2236,6 +2176,7 @@
             const npcType = pickNpcType();
             const mesh = createNpcMesh(npcType);
             mesh.position.set(lane * LANE_WIDTH, 0, -195 - k * 3);
+            applyLaneAngle(mesh.userData.sprite, lane * LANE_WIDTH);
             scene.add(mesh);
             traffic.push({
               mesh, type: npcType, lane, x: lane * LANE_WIDTH, z: -195 - k * 3,
@@ -2266,12 +2207,20 @@
           });
         }
 
+        let regenDone = false;
         // Update Traffic & Strict v2.4 Collision/Smash Rules
         for (let i = traffic.length - 1; i >= 0; i--) {
           const t = traffic[i];
           const relMove = Math.max(15, (62 * speedRatio * stageSpeedMult * boostSpeedMult - t.speed * 0.28)) * dt;
           t.z += relMove;
           t.mesh.position.z = t.z;
+
+          // 회생제동: 가까이 붙어 있는 동안 연료 충전 (프레임당 1회)
+          if (car.regen && !regenDone && !t.ghost && Math.abs(t.z) < 6 && Math.abs(player.x - t.x) < LANE_WIDTH * 1.2) {
+            regenDone = true;
+            player.fuel = Math.min(100, player.fuel + car.regen * dt);
+            if (performance.now() - regenPopAt > 900) { regenPopAt = performance.now(); addPopup('⚡ 회생제동', new THREE.Vector3(player.x, 2.8, 0), '#4ade80', 22); }
+          }
 
           const latDist = Math.abs(t.x - player.x);
           const zDist = Math.abs(t.z);
@@ -2339,7 +2288,7 @@
               combo++;
               if (combo > maxCombo) maxCombo = combo;
               comboTimer = 3.2;
-              const pts = Math.floor((120 + Math.min(combo, 25) * 20) * (isFever ? 2.5 * car.feverScoreMult : 1.0) * car.scoreMult);
+              const pts = Math.floor((120 + Math.min(combo, 25) * 20) * car.evadeMult * car.scoreMult);
               score += pts;
 
               if (isPure) {
@@ -2352,15 +2301,16 @@
                   gt43EvadeCount++;
                   if (gt43EvadeCount >= car.autoBoostEvades) {
                     gt43EvadeCount = 0;
-                    activateBooster(car.autoBoostDur, '⚡ GT43 자동 부스터!');
+                    activateBooster(car.autoBoostDur, '⚡ 911 자동 부스터!');
                   }
                 }
 
                 // Fever charges exclusively on pure overtakes (~15 overtakes = 100%)
-                feverCharge = Math.min(100, feverCharge + 6.7);
+                feverCharge = Math.min(100, feverCharge + car.feverGain);
                 if (feverCharge >= 100) activateFever();
               }
 
+              if (car.evadeBoost && feverTimer <= 0) activateBooster(car.evadeBoost, '⚡ 회피 부스터!');
               SFX.chachacha(combo);
               addPopup(`차차차! x${combo} (+${pts})`, new THREE.Vector3(player.x, 2.3, 0), '#fde047', 24);
               addSparkles(new THREE.Vector3(player.x, 1.2, 0), '#fde047', 10);
@@ -2386,7 +2336,7 @@
           if (Math.abs(p.z) < 2.8 && Math.abs(p.x - player.x) < 2.2) {
             const popPos = new THREE.Vector3(p.x, 2.0, p.z);
             if (p.type === 'coin') {
-              const pts = Math.floor(300 * car.scoreMult);
+              const pts = Math.floor(300 * car.coinMult * car.scoreMult);
               coins++; score += pts; SFX.coin();
               addPopup(`🪙 +${pts}`, popPos, '#fde047', 22);
             } else if (p.type === 'fuel') {
@@ -2452,8 +2402,9 @@
 
         const nhEl = $('hudNoHit'), nhPill = $('hudNoHitPill');
         if (nhEl) nhEl.textContent = pureOvertake;
+        if ($('hudGoal')) $('hudGoal').textContent = streakGoal();
         if (nhPill) {
-          nhPill.className = pureOvertake >= 77
+          nhPill.className = pureOvertake >= streakGoal()
             ? 'px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 border border-white text-[11px] sm:text-xs font-black shadow'
             : 'px-2.5 py-0.5 rounded-full bg-slate-900/85 border border-sky-400/80 text-[11px] sm:text-xs font-black text-sky-300 shadow';
         }
@@ -2604,8 +2555,8 @@
         if ($('garageBestScore')) $('garageBestScore').textContent = saveData.highScore.toLocaleString();
         if ($('garageBestDist')) $('garageBestDist').textContent = saveData.bestDistance.toLocaleString();
         if ($('garageTotalCoins')) $('garageTotalCoins').textContent = saveData.totalCoins.toLocaleString();
-        if ($('garageMissionBar')) $('garageMissionBar').style.width = `${Math.min(100, (saveData.bestNoHitStreak / 77) * 100)}%`;
-        if ($('garageMissionText')) $('garageMissionText').textContent = `${saveData.bestNoHitStreak} / 77`;
+        if ($('garageMissionBar')) $('garageMissionBar').style.width = `${Math.min(100, (saveData.bestNoHitStreak / streakGoal()) * 100)}%`;
+        if ($('garageMissionText')) $('garageMissionText').textContent = `${saveData.bestNoHitStreak} / ${streakGoal()}`;
 
         const grid = $('garageGrid');
         if (!grid) return;
@@ -2641,7 +2592,7 @@
           card.innerHTML = `
             <div>
               <div class="flex items-center justify-between mb-2">
-                <h3 class="font-black text-base text-white truncate">${car.name}</h3>
+                <h3 class="font-black text-base text-white truncate">[${car.grade}] ${car.name}</h3>
                 ${equipped ? '<span class="px-2 py-0.5 rounded-full bg-sky-400 text-slate-950 text-[10px] font-black shrink-0">선택됨</span>'
                   : unlocked ? '<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-bold shrink-0">해금됨</span>'
                   : '<span class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40 text-[10px] font-bold shrink-0">🔒 잠금</span>'}
@@ -2819,7 +2770,7 @@
         if ($('goNewBestBadge')) $('goNewBestBadge').classList.toggle('hidden', !isNewBest);
         if ($('goScore')) $('goScore').textContent = score.toLocaleString();
         if ($('goDistStage')) $('goDistStage').textContent = `${Math.floor(distance).toLocaleString()}m (ST.${stageIndex + 1} ${st.name})`;
-        if ($('goComboStreak')) $('goComboStreak').textContent = `${maxCombo} / ${runMaxNoHit}/77`;
+        if ($('goComboStreak')) $('goComboStreak').textContent = `${maxCombo} / ${runMaxNoHit}/${streakGoal()}`;
         if ($('goBest')) $('goBest').textContent = `${saveData.highScore.toLocaleString()}점`;
 
         const ub = $('goUnlockBox');
@@ -2911,7 +2862,7 @@
       if ($('resetSaveBtn')) $('resetSaveBtn').addEventListener('click', () => showOverlay('confirmResetModal', 'flex'));
       if ($('cancelResetBtn')) $('cancelResetBtn').addEventListener('click', () => hideOverlay('confirmResetModal'));
       if ($('doResetBtn')) $('doResetBtn').addEventListener('click', () => {
-        saveData = { highScore: 0, bestDistance: 0, bestNoHitStreak: 0, totalCoins: 0, selectedCarId: 'morning', unlockedCars: ['morning'], rankings: [], bgmEnabled, sfxEnabled };
+        saveData = { lineup: 2, highScore: 0, bestDistance: 0, bestNoHitStreak: 0, totalCoins: 0, selectedCarId: 'kona', unlockedCars: ['kona'], rankings: [], bgmEnabled, sfxEnabled };
         persistSave();
         hideOverlay('confirmResetModal');
         rebuildPlayerVisual(); renderGarage(); updateLobbyUI();
