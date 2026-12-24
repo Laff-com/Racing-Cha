@@ -1653,6 +1653,7 @@
       }
 
       const badgeTexCache = {};
+      const npcSideMats = {};
       function getBadgeTex(text, bgColor) {
         const key = `${text}_${bgColor}`;
         if (badgeTexCache[key]) return badgeTexCache[key];
@@ -1693,7 +1694,15 @@
           p.position.y = -0.04;
           p.rotation.x = -0.16;
           g.add(p);
-          g.userData.sprite = p;
+          // 입체감: 어두운 복제면을 뒤로 겹쳐 옆면 생성 (차선별 각도는 원근으로 자동 적용)
+          const sideMat = npcSideMats[npcType.id] || (npcSideMats[npcType.id] =
+            new THREE.MeshBasicMaterial({ map: sp.tex, color: 0x707070, alphaTest: 0.5, side: THREE.DoubleSide }));
+          for (let d = 0.16; d <= npcType.l * 0.4; d += 0.16) {
+            const slice = new THREE.Mesh(p.geometry, sideMat);
+            slice.position.set(0, -0.04, -d);
+            slice.rotation.x = -0.16;
+            g.add(slice);
+          }
           visualTop = h + 0.04;
         } else {
           const body = new THREE.Mesh(
@@ -2176,7 +2185,6 @@
             const npcType = pickNpcType();
             const mesh = createNpcMesh(npcType);
             mesh.position.set(lane * LANE_WIDTH, 0, -195 - k * 3);
-            applyLaneAngle(mesh.userData.sprite, lane * LANE_WIDTH);
             scene.add(mesh);
             traffic.push({
               mesh, type: npcType, lane, x: lane * LANE_WIDTH, z: -195 - k * 3,
